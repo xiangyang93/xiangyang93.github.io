@@ -37,7 +37,7 @@
       /* 四类资金配色加强区分：特大单=玫红 / 大单=橙黄 / 中单=亮蓝 / 小单=青绿 */
       html = html.replace(/#e06c75/gi, "#ff5d6c").replace(/#c678dd/gi, "#ffb84d").replace(/#61afef/gi, "#4da3ff").replace(/#56b6c2/gi, "#34d399");
       /* 四类资金卡改为今日实时累计 + 今日分时曲线（历史 20 日仅作标注），并校准确较 5 分钟前口径 */
-      var ps = '<script src="/patch.js?t=' + Date.now() + '"><\/script>';
+      var ps = '<script src="/patch.js?t=' + Date.now() + '"><\/script><script src="/turnover.js?t=' + Date.now() + '"><\/script>';
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, ps + '</body>') : html + ps;
       document.open();
       document.write(html);
