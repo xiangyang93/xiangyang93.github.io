@@ -34,6 +34,8 @@
     .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
     .then(function(html){
       if(!html || html.indexOf("market-overview") < 0 && html.indexOf("<!DOCTYPE") < 0 && html.indexOf("<html") < 0) throw new Error("返回内容异常");
+      /* 四类资金配色加强区分：特大单=玫红 / 大单=橙黄 / 中单=亮蓝 / 小单=青绿 */
+      html = html.replace(/#e06c75/gi, "#ff5d6c").replace(/#c678dd/gi, "#ffb84d").replace(/#61afef/gi, "#4da3ff").replace(/#56b6c2/gi, "#34d399");
       document.open();
       document.write(html);
       document.close();
